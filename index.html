@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>활동 2 – 장바구니에 함께 일하고 싶은 직업인의 특성 담기</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #F4F6EE;
+      min-height: 100vh;
+      padding: 32px 16px 60px;
+      color: #1C2B0E;
+    }
+
+    .sheet {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header-bar {
+      background: #3B6D11;
+      border-radius: 16px 16px 0 0;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .activity-badge {
+      background: #639922;
+      color: white;
+      border-radius: 50%;
+      width: 40px; height: 40px;
+      font-size: 20px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .header-bar h1 {
+      font-size: 16px; font-weight: 700; color: white; line-height: 1.4;
+    }
+
+    /* Main card */
+    .main-card {
+      background: white;
+      border: 1.5px solid #D6E4C0;
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      padding: 24px 24px 28px;
+    }
+
+    /* Info row */
+    .info-row {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed #D6E4C0;
+      margin-bottom: 22px;
+    }
+    .info-field { display: flex; align-items: center; gap: 8px; }
+    .info-label { font-size: 13px; color: #5A7A3A; font-weight: 500; white-space: nowrap; }
+    .info-input {
+      border: none; border-bottom: 1.5px solid #B8D08A;
+      background: transparent; font-size: 14px; color: #1C2B0E;
+      padding: 2px 6px; outline: none;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: border-color 0.2s;
+    }
+    .info-input:focus { border-bottom-color: #3B6D11; }
+
+    /* Section */
+    .section-title {
+      font-size: 14px; font-weight: 700; color: #3B6D11;
+      margin-bottom: 5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-num {
+      background: #639922; color: white;
+      border-radius: 50%; width: 22px; height: 22px;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-desc {
+      font-size: 12px; color: #7A9060;
+      margin-bottom: 14px; margin-left: 30px;
+      line-height: 1.6;
+    }
+    .divider { border: none; border-top: 1.5px dashed #D6E4C0; margin: 20px 0; }
+
+    /* Job input */
+    .job-input-row {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 16px 30px;
+    }
+    .job-input {
+      border: none; border-bottom: 1.5px solid #B8D08A;
+      background: transparent; font-size: 14px; color: #1C2B0E;
+      padding: 3px 8px; outline: none;
+      font-family: 'Noto Sans KR', sans-serif;
+      flex: 1; max-width: 280px;
+      transition: border-color 0.2s;
+    }
+    .job-input:focus { border-bottom-color: #3B6D11; }
+
+    /* Traits grid */
+    .traits-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-left: 30px;
+    }
+    .trait-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 11px;
+      border: 1.5px solid #E2EDD0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      user-select: none;
+    }
+    .trait-item:hover { background: #F4F6EE; }
+    .trait-item.checked { background: #EAF3DE; border-color: #639922; }
+    .trait-checkbox {
+      width: 17px; height: 17px;
+      border: 1.5px solid #B8D08A; border-radius: 4px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: white;
+      transition: all 0.15s;
+    }
+    .trait-item.checked .trait-checkbox { background: #639922; border-color: #3B6D11; }
+    .checkmark { color: white; font-size: 11px; display: none; font-weight: 700; }
+    .trait-item.checked .checkmark { display: block; }
+    .trait-label { font-size: 12.5px; color: #2E4A18; line-height: 1.35; }
+
+    /* Extra inputs */
+    .extra-area { margin-left: 30px; }
+    .extra-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .extra-tag {
+      font-size: 12px; color: white; white-space: nowrap;
+      background: #8DB55A; border-radius: 20px;
+      padding: 2px 10px; font-weight: 500;
+    }
+    .extra-input {
+      border: none; border-bottom: 1.5px solid #B8D08A;
+      background: transparent; font-size: 13px; color: #1C2B0E;
+      padding: 2px 6px; outline: none;
+      font-family: 'Noto Sans KR', sans-serif; flex: 1;
+      transition: border-color 0.2s;
+    }
+    .extra-input:focus { border-bottom-color: #3B6D11; }
+
+    /* Resolution */
+    .resolution-area { margin-left: 30px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-height: 26px; }
+    .checked-tag {
+      background: #EAF3DE; color: #27500A;
+      border-radius: 20px; padding: 3px 11px;
+      font-size: 11.5px; border: 1px solid #97C459;
+    }
+    .resolution-box {
+      border: 1.5px solid #D6E4C0; border-radius: 10px;
+      padding: 12px 14px; background: #F8FAF4;
+    }
+    .res-hint { font-size: 11px; color: #9AB07A; margin-bottom: 8px; }
+    .resolution-input {
+      width: 100%; border: none;
+      border-bottom: 1.5px solid #B8D08A;
+      background: transparent; font-size: 14px; color: #1C2B0E;
+      padding: 4px; outline: none;
+      font-family: 'Noto Sans KR', sans-serif;
+      resize: none; line-height: 1.8;
+      transition: border-color 0.2s;
+    }
+    .resolution-input:focus { border-bottom-color: #3B6D11; }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%; padding: 13px;
+      background: #3B6D11; color: white;
+      border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; margin-top: 22px;
+      font-family: 'Noto Sans KR', sans-serif;
+      letter-spacing: 0.5px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .submit-btn:hover:not(:disabled) { background: #27500A; transform: translateY(-1px); }
+    .submit-btn:disabled { background: #B4C8A0; cursor: not-allowed; transform: none; }
+
+    .toast {
+      display: none; margin-top: 14px;
+      padding: 13px 16px; border-radius: 10px;
+      font-size: 13.5px; text-align: center; line-height: 1.6;
+      font-weight: 500;
+    }
+    .toast.success { display: block; background: #EAF3DE; color: #27500A; border: 1.5px solid #97C459; }
+    .toast.error   { display: block; background: #FDEDED; color: #7A1F1F; border: 1.5px solid #F0A0A0; }
+
+    /* hidden iframe for CORS-free POST */
+    #hidden-iframe { display: none; }
+  </style>
+</head>
+<body>
+<iframe name="hidden-iframe" id="hidden-iframe"></iframe>
+
+<div class="sheet">
+  <div class="header-bar">
+    <div class="activity-badge">2</div>
+    <h1>장바구니에 함께 일하고 싶은 직업인의 특성 담기</h1>
+  </div>
+  <div class="main-card">
+
+    <!-- 학생 정보 -->
+    <div class="info-row">
+      <div class="info-field">
+        <span class="info-label">반</span>
+        <input class="info-input" id="class-num" style="width:60px" placeholder="  ">
+      </div>
+      <div class="info-field">
+        <span class="info-label">번</span>
+        <input class="info-input" id="stu-num" style="width:60px" placeholder="  ">
+      </div>
+      <div class="info-field">
+        <span class="info-label">이름</span>
+        <input class="info-input" id="stu-name" style="width:110px" placeholder="  ">
+      </div>
+    </div>
+
+    <!-- 섹션 1 -->
+    <div class="section-title">
+      <div class="section-num">1</div>
+      함께 일하고 싶은 직업인의 특성을 골라보자
+    </div>
+    <p class="section-desc">나의 관심 직업을 적고, 함께 일하고 싶은 직업인의 특성에 모두 체크하세요.</p>
+
+    <div class="job-input-row">
+      <span class="info-label">나의 관심 직업</span>
+      <input class="job-input" id="job-input" placeholder="직업을 입력하세요">
+    </div>
+    <div class="traits-grid" id="traits-grid"></div>
+
+    <div class="divider"></div>
+
+    <!-- 섹션 2 -->
+    <div class="section-title">
+      <div class="section-num">2</div>
+      더 필요한 특성 적어보기
+    </div>
+    <p class="section-desc">위에 없지만 내 관심 직업에 필요하다고 생각하는 특성을 직접 적어보세요.</p>
+    <div class="extra-area">
+      <div class="extra-row">
+        <span class="extra-tag">추가 ①</span>
+        <input class="extra-input" id="extra1" placeholder="예) 꼼꼼한 관찰력">
+      </div>
+      <div class="extra-row">
+        <span class="extra-tag">추가 ②</span>
+        <input class="extra-input" id="extra2" placeholder="예) 따뜻한 공감 능력">
+      </div>
+      <div class="extra-row">
+        <span class="extra-tag">추가 ③</span>
+        <input class="extra-input" id="extra3" placeholder="예) 깊은 전문 지식">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 섹션 3 -->
+    <div class="section-title">
+      <div class="section-num">3</div>
+      나의 다짐 한 문장으로 나타내기
+    </div>
+    <p class="section-desc">체크한 특성들을 포함하여 함께 일하고 싶은 직업인이 되기 위한 나의 다짐을 한 문장으로 써보세요.</p>
+    <div class="resolution-area">
+      <div class="tag-row" id="checked-tags"></div>
+      <div class="resolution-box">
+        <p class="res-hint">체크한 특성들을 활용하여 나의 다짐을 작성해 보세요.</p>
+        <textarea class="resolution-input" id="resolution-input" rows="2"
+          placeholder="예) 나는 성실한 태도와 꾸준한 노력으로 함께 일하고 싶은 ○○○이/가 되겠습니다."></textarea>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="submitResult()">
+      ✉ 활동지 제출하기
+    </button>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxlZ0EfcTy9V56dvp7OZUZGuCqyk6MwYVBm2s4tFs9ZnsVfwMXU-F-aLtHCN847VM4n/exec";
+
+const traitList = [
+  "정직함","부지런함","봉사 정신",
+  "성실한 태도","따뜻한 배려","꾸준한 노력",
+  "우수한 실력","뛰어난 기술","건강한 체력",
+  "뛰어난 리더십","유연한 창의성","든든한 신뢰감",
+  "건전한 가치관","유창한 말솜씨","너그러운 성품",
+  "긍정적인 사고","재치 있는 유머","명확한 의사소통",
+  "씩씩한 도전 정신","함께하는 협동심"
+];
+const checkedSet = new Set();
+
+function renderGrid() {
+  const grid = document.getElementById('traits-grid');
+  grid.innerHTML = '';
+  traitList.forEach(trait => {
+    const item = document.createElement('div');
+    item.className = 'trait-item' + (checkedSet.has(trait) ? ' checked' : '');
+    item.innerHTML = `<div class="trait-checkbox"><span class="checkmark">✓</span></div><span class="trait-label">${trait}</span>`;
+    item.onclick = () => {
+      checkedSet.has(trait) ? checkedSet.delete(trait) : checkedSet.add(trait);
+      renderGrid(); updateTags();
+    };
+    grid.appendChild(item);
+  });
+}
+
+function updateTags() {
+  const tagRow = document.getElementById('checked-tags');
+  tagRow.innerHTML = '';
+  checkedSet.forEach(t => {
+    const tag = document.createElement('span');
+    tag.className = 'checked-tag';
+    tag.textContent = t;
+    tagRow.appendChild(tag);
+  });
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+}
+
+function submitResult() {
+  const cls        = document.getElementById('class-num').value.trim();
+  const num        = document.getElementById('stu-num').value.trim();
+  const name       = document.getElementById('stu-name').value.trim();
+  const job        = document.getElementById('job-input').value.trim();
+  const resolution = document.getElementById('resolution-input').value.trim();
+
+  if (!cls || !num || !name) { showToast('반, 번, 이름을 모두 입력해주세요.', 'error'); return; }
+  if (!job)                  { showToast('관심 직업을 입력해주세요.', 'error'); return; }
+  if (checkedSet.size === 0) { showToast('특성을 하나 이상 선택해주세요.', 'error'); return; }
+  if (!resolution)           { showToast('나의 다짐을 작성해주세요.', 'error'); return; }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ 제출 중...';
+
+  const extra = [
+    document.getElementById('extra1').value.trim(),
+    document.getElementById('extra2').value.trim(),
+    document.getElementById('extra3').value.trim()
+  ].filter(Boolean).join(', ') || '없음';
+
+  // Google Apps Script는 form POST + hidden iframe으로 CORS 우회
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = SCRIPT_URL;
+  form.target = 'hidden-iframe';
+
+  const fields = {
+    class: cls, number: num, name: name,
+    job: job, traits: [...checkedSet].join(', '),
+    extra: extra, resolution: resolution
+  };
+
+  Object.entries(fields).forEach(([k, v]) => {
+    const input = document.createElement('input');
+    input.type = 'hidden'; input.name = k; input.value = v;
+    form.appendChild(input);
+  });
+
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+
+  setTimeout(() => {
+    showToast('✅ 제출이 완료되었습니다! 선생님께 잘 전달되었어요.', 'success');
+    btn.textContent = '✔ 제출 완료';
+  }, 1200);
+}
+
+renderGrid();
+</script>
+</body>
+</html>
